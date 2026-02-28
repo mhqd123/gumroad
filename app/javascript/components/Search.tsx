@@ -25,7 +25,7 @@ export const Search = ({ onSearch, value: initialValue, placeholder = "Search" }
           </Button>
         </PopoverTrigger>
       </PopoverAnchor>
-      <PopoverContent sideOffset={4} onOpenAutoFocus={() => searchInputRef.current?.focus()}>
+      <PopoverContent sideOffset={4} onOpenAutoFocus={(e) => { e.preventDefault(); searchInputRef.current?.focus(); }}>
         <InputGroup>
           <SearchIcon className="size-5 text-muted" />
           <Input
